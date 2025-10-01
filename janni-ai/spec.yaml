@@ -1,0 +1,32 @@
+name: jade-bear-soar-app
+region: nyc
+services:
+	- name: frontend
+		github:
+			repo: adilkjdf/jade-bear-soar-copy
+			branch: main
+		static_site:
+			build_command: pnpm build
+			output_dir: dist
+			source_dir: ./
+		envs: []
+		routes:
+			- path: /
+
+	- name: backend
+		github:
+			repo: adilkjdf/jade-bear-soar-copy
+			branch: main
+		run_command: pnpm start
+		build_command: pnpm build
+		source_dir: server
+		envs:
+			- key: PORT
+				scope: RUN_AND_BUILD_TIME
+				value: "8787"
+		routes:
+			- path: /api/*
+				preserve_path: true
+
+# optional global settings
+static_sites: []

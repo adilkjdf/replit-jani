@@ -1,0 +1,18 @@
+{
+  "name": "student-ai-companion",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n FRONTEND,BACKEND \"npm -w frontend run dev\" \"npm -w backend run dev\"",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "preview": "npm -w frontend run preview",
+    "start": "npm -w backend run prod & npm -w frontend run preview -- --host 0.0.0.0 --port 5000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
